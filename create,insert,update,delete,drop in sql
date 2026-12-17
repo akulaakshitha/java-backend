@@ -1,0 +1,139 @@
+mysql> create database college;
+Query OK, 1 row affected (0.06 sec)
+
+mysql> use college;
+Database changed
+##------------------------------CREATING TABLESS-----------------------------------
+mysql> create table student(
+    -> student_id int primary key,
+    -> name varchar(50),
+    -> major varchar(20)
+    -> );
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> desc student;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| student_id | int         | NO   | PRI | NULL    |       |
+| name       | varchar(50) | YES  |     | NULL    |       |
+| major      | varchar(20) | YES  |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+3 rows in set (0.04 sec)
+##-------------------ALTERING TABLES---------------------------
+mysql> alter table student add gpa decimal(3,2);
+Query OK, 0 rows affected (0.07 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> alter table student drop column gpa;
+Query OK, 0 rows affected (0.05 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+##--------------------INSERTING VALUES------------------------------
+mysql> INSERT INTO student VALUES
+    -> (1, 'jack', 'biology'),
+    -> (2, 'kate', 'sociology'),
+    -> (3, 'john', 'mathematics'),
+    -> (4, 'alice', 'physics');
+Query OK, 4 rows affected (0.08 sec)
+Records: 4  Duplicates: 0  Warnings: 
+mysql> select * from student;
++------------+-------+-------------+
+| student_id | name  | major       |
++------------+-------+-------------+
+|          1 | jack  | biology     |
+|          2 | kate  | sociology   |
+|          3 | john  | mathematics |
+|          4 | alice | physics     |
++------------+-------+-------------+
+4 rows in set (0.03 sec)
+
+mysql> INSERT INTO student(student_id,name) VALUES(5,'akula');
+Query OK, 1 row affected (0.02 sec)
+
+mysql> select * from student;
++------------+-------+-------------+
+| student_id | name  | major       |
++------------+-------+-------------+
+|          1 | jack  | biology     |
+|          2 | kate  | sociology   |
+|          3 | john  | mathematics |
+|          4 | alice | physics     |
+|          5 | akula | NULL        |
++------------+-------+-------------+
+5 rows in set (0.00 sec)
+##--------------MAKING THE COLUMN NOT NULL-----------------
+mysql> name varchar(50) not null
+##-------------------MAKING THE ROW UNIQUE----------------------
+    -> major varchar(20) unique;
+##---------------USING DEFAULT VALUE------------------
+ major varchar(20) default 'biology';
+##----------IT AUTOINCREMENTS THE VALUE WITHOUT INSERTING THE VALUE----------
+mysql> student_id int auto_increment;
+##----------------------UPDATE KEYWORD IN DIFF WAYS---------------------------
+mysql> update student set major='bio' where student_id=4;
+Query OK, 1 row affected (0.03 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> update student set major='bio' where major='bio' or major='chemistry';
+Query OK, 0 rows affected (0.01 sec)
+Rows matched: 2  Changed: 0  Warnings: 0
+
+mysql> update student set  name='tom',major='bio' where student_id=4;
+Query OK, 1 row affected (0.02 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+##--------------------DELETE KEYWORD-----------------------------------
+mysql> delete from student where student_id=5;
+Query OK, 1 row affected (0.02 sec)
+##--------------SELECT KEYWORD IN DIFF TYPES------------------------------
+mysql> select name,major from student;
++------+-------------+
+| name | major       |
++------+-------------+
+| jack | bio         |
+| kate | sociology   |
+| john | mathematics |
+| tom  | bio         |
++------+-------------+
+4 rows in set (0.00 sec)
+
+mysql> select student.name,student.major from student order by name desc;
++------+-------------+
+| name | major       |
++------+-------------+
+| tom  | bio         |
+| kate | sociology   |
+| john | mathematics |
+| jack | bio         |
++------+-------------+
+4 rows in set (0.01 sec)
+
+mysql> select * from student order by student_id asc;
++------------+------+-------------+
+| student_id | name | major       |
++------------+------+-------------+
+|          1 | jack | bio         |
+|          2 | kate | sociology   |
+|          3 | john | mathematics |
+|          4 | tom  | bio         |
++------------+------+-------------+
+4 rows in set (0.04 sec)
+ ysql> select name,major from student where major='chemistry'or name='jack';
++------+-------+
+| name | major |
++------+-------+
+| jack | bio   |
++------+-------+
+1 row in set (0.07 sec)
+
+mysql> select * from student where student_id<3 and name<>'jack';
++------------+------+-----------+
+| student_id | name | major     |
++------------+------+-----------+
+|          2 | kate | sociology |
++------------+------+-----------+
+1 row in set (0.02 sec)
+
+##----------------DROP THE TABLE----------------------
+mysql> drop table student;
+Query OK, 0 rows affected (0.13 sec)
+
